@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Validation</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: auto; padding: 24px; background: #f3f6f4; color: #17261f; }
+  input, button { font: inherit; padding: 10px; margin: 4px 0; border: 1px solid #8aa196; border-radius: 6px; }
+  button { background: #1d6b4a; color: white; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; background: white; margin-top: 12px; }
+  td, th { border: 1px solid #c8d5ce; padding: 8px; text-align: left; }
+  #message { color: #a32616; }
+</style>
+</head>
+<body>
+<h1>Check your product file</h1>
+<p id="message"></p>
+
+<div id="loginBox">
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginButton">Log in</button>
+</div>
+
+<div id="uploadBox" hidden>
+  <p>Columns needed: product_id, name, price, quantity, email</p>
+  <input id="file" type="file" accept=".csv,.xlsx">
+  <button id="checkButton">Check file</button>
+  <button id="logoutButton">Log out</button>
+  <h2 id="summary"></h2>
+  <table id="errors" hidden></table>
+</div>
+
+<script>
+// The token lives only in this variable. Close or refresh the page and it is gone.
+let token = "";
+const get = (id) => document.getElementById(id);
+
+async function send(url, options) {
+  get("message").textContent = "Please wait...";
+  const response = await fetch(url, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    if (response.status === 401 && token) logout();
+    get("message").textContent = typeof data.detail === "string" ? data.detail : "Something went wrong";
+    return null;
+  }
+  get("message").textContent = "";
+  return data;
+}
+
+function logout() {
+  token = "";
+  get("file").value = "";
+  get("summary").textContent = "";
+  get("errors").hidden = true;
+  get("errors").replaceChildren();
+  get("uploadBox").hidden = true;
+  get("loginBox").hidden = false;
+}
+
+get("loginButton").onclick = async () => {
+  const data = await send("/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: get("username").value, password: get("password").value })
+  });
+  if (!data) return;
+  token = data.token;
+  get("password").value = "";
+  get("loginBox").hidden = true;
+  get("uploadBox").hidden = false;
+};
+
+get("checkButton").onclick = async () => {
+  if (!get("file").files[0]) { get("message").textContent = "Choose a file first"; return; }
+  const form = new FormData();
+  form.append("file", get("file").files[0]);
+  get("summary").textContent = "";
+  get("errors").hidden = true;
+  const data = await send("/validate", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token },
+    body: form
+  });
+  if (!data) return;
+  get("summary").textContent = `${data.total} rows: ${data.good.length} correct, ${data.bad.length} wrong`;
+  const table = get("errors");
+  table.replaceChildren();
+  table.hidden = data.bad.length === 0;
+  const addRow = (a, b) => {
+    const tr = table.insertRow();
+    tr.insertCell().textContent = a;   // textContent is safe from injected HTML
+    tr.insertCell().textContent = b;
+  };
+  addRow("Row", "Problem");
+  data.bad.forEach((item) => addRow(item.row, item.errors.join(", ")));
+};
+
+get("logoutButton").onclick = logout;
+</script>
+</body>
+</html>

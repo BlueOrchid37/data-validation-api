@@ -1,43 +1,26 @@
-# Data Validation API
+# Data Validation App
 
-## Problem
-Wrong data in a spreadsheet (empty names, negative prices, bad emails) causes wrong reports.
+Log in, upload a CSV or Excel file, and see which rows are wrong.
+No database: results disappear when you close or refresh the page.
+Built with FastAPI, JWT and plain HTML/JavaScript.
 
-## Solution
-Upload a CSV or Excel file. The API checks every row, saves the correct ones
-and tells you exactly what is wrong with the others.
+## Run on your computer
+    pip install -r requirements.txt
+    uvicorn main:app --reload
+Open http://127.0.0.1:8000 and log in with `admin` / `admin123`.
 
-## How to run
-1. Install Python 3.10 or newer.
-2. Open a terminal in this folder.
-3. `python -m venv venv`
-4. Windows: `venv\Scripts\activate`  |  Mac/Linux: `source venv/bin/activate`
-5. `pip install -r requirements.txt`
-6. `uvicorn main:app --reload`
-7. Open http://127.0.0.1:8000/docs
+## Host on Render
+1. Push these files to GitHub.
+2. On render.com: New > Web Service > pick your repository.
+3. Build command: `pip install -r requirements.txt`
+4. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+5. Environment variables: `APP_USERNAME`, `APP_PASSWORD`, `SECRET_KEY` (any long random text).
 
-## Try it
-In the /docs page: POST /upload → "Try it out" → choose `sample_data.csv` → Execute.
-You should see 2 rows saved and 5 rows failed.
-(Upload it again and all 7 fail, because the products already exist.)
-
-## How it works
-File → `main.py` reads it → `validator.py` checks each row → `database.py` saves it
-
+## Files
 | File | Job |
 |---|---|
-| `main.py` | The URLs (API) |
+| `index.html` | The page you see |
+| `main.py` | The URLs |
+| `auth.py` | Login and JWT |
 | `validator.py` | The rules |
-| `database.py` | Save and read data (SQLite) |
-| `test_api.py` | Automatic tests (`pytest`) |
-
-## URLs
-| Method | URL | What it does |
-|---|---|---|
-| POST | /upload | Check a file and save good rows |
-| POST | /products | Add one product |
-| GET | /products | Show all |
-| GET | /products/{id} | Show one |
-| PUT | /products/{id} | Change one |
-| DELETE | /products/{id} | Remove one |
-
+| `test_api.py` | Tests |

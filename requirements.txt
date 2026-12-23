@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pandas
+openpyxl
+python-multipart
+PyJWT
+pytest
+httpx
