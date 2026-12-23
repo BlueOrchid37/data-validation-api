@@ -1,0 +1,12 @@
+ad_id,advertiser,brand,category,media_channel,market,ad_date,creative_title,spend,source_row,reject_reason
+AD1018,TrueSound,TrueSound Speaker,Electronics,Print,Bengaluru,2027-03-15,TrueSound Speaker - Festive Offer,3580000,20,Future date: 2027-03-15
+AD1020,FreshBite Foods,FreshBite Noodles,Food,Social,Delhi,2025-01-04,FreshBite Noodles - New Launch,,22,Missing required field: spend
+AD1034,GreenLeaf Energy,GreenLeaf Solar,Energy,Radio,Delhi,2026-03-09,GreenLeaf Solar - Year-End Deal,N/A,36,Invalid spend: N/A
+AD1056,SwiftTel,SwiftTel 5G,Telecom,,Kolkata,2025-07-01,SwiftTel 5G - New Launch,3870000,58,Missing required field: media_channel
+AD1086,TrueSound,TrueSound Buds,Electronics,Telev,Chennai,2025-03-27,TrueSound Buds - New Launch,4530000,88,Unknown media channel: Telev
+AD1097,GlowCare,GlowCare Soap,FMCG,Social,Delhi,31/13/2025,GlowCare Soap - Festive Offer,4440000,99,Invalid date: 31/13/2025
+AD1117,BrightHome,BrightHome Decor,Retail,Telev,Bengaluru,2026-09-13,BrightHome Decor - New Launch,4070000,119,Unknown media channel: Telev
+AD1124,SwiftTel,SwiftTel 5G,Telecom,Radio,Kolkata,2025-09-30,SwiftTel 5G - Festive Offer,abc,126,Invalid spend: abc
+AD1128,SwiftTel,SwiftTel 5G,Telecom,Outdoor,Kolkata,2027-03-15,SwiftTel 5G - New Launch,2500000,130,Future date: 2027-03-15
+AD1032,FreshBite Foods,FreshBite Noodles,Food,Social,Chennai,2026-02-26,FreshBite Noodles - Monsoon Sale,3490000,133,Duplicate ad_id: AD1032
+AD1141,BrightHome,BrightHome Decor,Retail,Print,Bengaluru,2026-03-01,BrightHome Decor - Monsoon Sale,-250000,143,Negative spend: -250000
