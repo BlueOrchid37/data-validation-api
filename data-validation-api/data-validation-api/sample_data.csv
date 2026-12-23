@@ -1,0 +1,8 @@
+product_id,name,price,quantity,email
+P001,Keyboard,750,10,sales@example.com
+P002,Mouse,350,25,sales@example.com
+P003,,500,5,sales@example.com
+P004,Monitor,-100,3,sales@example.com
+P005,Webcam,1200,two,sales@example.com
+P006,Speaker,900,4,wrong-email
+P001,Keyboard,750,10,sales@example.com
