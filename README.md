@@ -41,5 +41,3 @@ File → `main.py` reads it → `validator.py` checks each row → `database.py`
 | PUT | /products/{id} | Change one |
 | DELETE | /products/{id} | Remove one |
 
-## Next steps
-MySQL, JWT login with Admin/User roles, Docker, deploy on Render.
